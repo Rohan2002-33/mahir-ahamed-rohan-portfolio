@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Personal content (name, links, skills, featured projects, education) lives in `src/lib/site-config.ts`; components never hard-code it. Why: the owner wants everything editable in one place.
+- GitHub data is read only through `src/lib/github.ts` (cache, conditional requests, fallback). Why: rate limits, and it lets the fetch move server-side later without touching the UI.

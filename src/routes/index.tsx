@@ -1,23 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { AllProjects } from "@/components/portfolio/AllProjects";
+import { Hero } from "@/components/portfolio/Hero";
+import { Navbar } from "@/components/portfolio/Navbar";
+import {
+  About,
+  Contact,
+  Education,
+  FeaturedProjects,
+  Footer,
+  ResumeSection,
+  Skills,
+} from "@/components/portfolio/Sections";
+
+const title = "Mahir Ahamed Rohan — Aspiring Full-Stack Developer";
+const description =
+  "Mahir Ahamed Rohan builds modern web applications and Flutter mobile experiences. See projects, skills, resume and contact details.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <About />
+        <Skills />
+        <FeaturedProjects />
+        <AllProjects />
+        <ResumeSection />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
